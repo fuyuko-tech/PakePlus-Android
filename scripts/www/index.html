@@ -918,89 +918,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       }
     }
     
-        /* ======= 存档界面 ======= */
-    #ui-dialog-body {
-      background-color: #e6dfd0 !important; /* 羊皮纸底色 */
-      color: #3e2c20 !important;
-    }
-    
-    /* 文字背景样式 */
-    #ui-dialog-body .saves-list * {
-      color: #3e2c20 !important;
-      background-color: transparent !important;
-    }
 
-    /* 1. 列表布局 */
-    #ui-dialog-body li, 
-    #ui-dialog-body .saves-list-item {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      width: 100% !important;
-      box-sizing: border-box !important;
-      padding: 8px 10px !important;
-      border-bottom: 1px dashed #8c775c !important;
-      margin: 0 !important;
-    }
 
-    /* 2. 解决出界 */
-    #ui-dialog-body li button,
-    #ui-dialog-body li a.link-internal {
-      position: static !important;
-      margin-left: auto !important;
-      transform: none !important;
-    }
-
-    /* 3. 恢复按钮的样式 */
-    #ui-dialog-body button, 
-    #ui-dialog-body .link-broken {
-      background-color: #fdfbf5 !important; /* 按钮浅色背景 */
-      border: 1px solid #8c775c !important;
-      border-radius: 4px !important;
-      padding: 4px 10px !important;
-      margin: 4px !important;
-      font-size: 0.9em !important;
-      display: inline-flex !important;
-      align-items: center !important;
-    }
-
-    /* 针对存档读取槽位的宽度限制 */
-    #ui-dialog-body li a.link-internal {
-      flex-grow: 1 !important; /* 让 Slot 按钮占据剩余空间 */
-      text-align: left !important;
-      margin-right: 10px !important;
-    }
-    
-        /* ======= 存档界面横向滑动与按钮修复 ======= */
-    
-    /* 1. 允许左右滑动，同时隐藏滚动条（纵向和横向都隐藏） */
-    #ui-dialog-body {
-      background-color: #e6dfd0 !important; 
-      color: #3e2c20 !important;
-      overflow-x: auto !important;  /* 允许横向滑动 */
-      overflow-y: auto !important;
-      scrollbar-width: none !important; /* Firefox 隐藏滚动条 */
-      -ms-overflow-style: none !important;
-    }
-    #ui-dialog-body::-webkit-scrollbar {
-      display: none !important; /* 手机端隐藏滚动条 */
-      width: 0 !important;
-      height: 0 !important;
-    }
-
-    /* 2. 列表宽度，确保垃圾桶不会被挤没 */
-    #ui-dialog-body ul {
-      min-width: 320px !important; /* 给整个列表设定一个最小宽度 */
-      padding: 0 10px 0 0 !important; /* 右侧留出空间 */
-      margin: 0 !important;
-    }
-
-    /* 3. 列表项左右布局，防止被挤压 */
-    #ui-dialog-body li, 
-    #ui-dialog-body .saves-list-item {
-      display: flex !important;
-      flex-direction: row !important;
       justify-content: space-between !important;
       align-items: center !important;
       width: 100% !important;
@@ -1023,30 +942,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       align-items: center !important;
     }
 
-    /* 5. 右侧的删除按钮（垃圾桶），强行取消绝对定位或浮动 */
-    #ui-dialog-body li button,
-    #ui-dialog-body .saves-list-item button {
-      position: static !important;
-      float: none !important;
-      flex-shrink: 0 !important; /* 禁止按钮被压缩变小 */
-      background-color: #fdfbf5 !important;
-      border: 1px solid #8c775c !important;
-      border-radius: 4px !important;
-      padding: 4px 10px !important;
-      color: #8e2f2f !important; /* 垃圾桶图标变红，更容易分辨 */
-      margin: 0 !important;
-    }
 
-    /* 6. 底部操作按钮的样式 */
-    #ui-dialog-body button {
-      background-color: #fdfbf5 !important;
-      border: 1px solid #8c775c !important;
-      border-radius: 4px !important;
-      padding: 4px 10px !important;
-      color: #3e2c20 !important;
-      margin: 4px !important;
-    }
-    
         /* 恢复线索本人物名字的颜色 */
     .clue-title a.link-internal {
       color: #3e2c20 !important;
@@ -1258,6 +1154,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       50% { opacity: 1; }
     }
     
+
+    
   `;
   document.head.appendChild(myStyle);
 &gt;&gt;
@@ -1330,7 +1228,264 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   &gt;&gt;
 &lt;&lt;/widget&gt;&gt;
 
-</tw-passagedata><tw-passagedata pid="2" name="Widgets" tags="widget" position="375,525" size="100,100">&lt;&lt;widget &quot;rollSkill&quot;&gt;&gt;
+&lt;&lt;run
+  // 1. 注入存档专用最终样式
+  if (!document.getElementById(&#39;final-retro-saves-style&#39;)) {
+    const st = document.createElement(&#39;style&#39;);
+    st.id = &#39;final-retro-saves-style&#39;;
+    st.innerHTML = `
+      #ui-dialog.saves-dialog #ui-dialog-body {
+        background-color: #e6dfd0 !important;
+        color: #3e2c20 !important;
+        padding: 12px !important;
+        overflow-x: hidden !important;
+      }
+
+      #ui-dialog.saves-dialog .saves-list-wrap,
+      #ui-dialog.saves-dialog #saves-list,
+      #ui-dialog.saves-dialog ul {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 8px !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+      }
+
+      #ui-dialog.saves-dialog .retro-slot-row {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 7px 8px !important;
+        margin: 0 !important;
+        border: 1px solid #d4c5b0 !important;
+        border-radius: 4px !important;
+        background-color: #fdf5e8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        list-style: none !important;
+      }
+
+      /* 左侧所有操作按钮：紧凑并排，不再拉长 */
+      #ui-dialog.saves-dialog .retro-slot-row &gt; button,
+      #ui-dialog.saves-dialog .retro-slot-row &gt; a.link-internal {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 44px !important;
+        max-width: 74px !important;
+        height: 46px !important;
+        padding: 2px 6px !important;
+        margin: 0 !important;
+        display: inline-flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background-color: #f7f1e3 !important;
+        border: 1px solid #8c775c !important;
+        border-radius: 4px !important;
+        color: #3e2c20 !important;
+        font-size: 10px !important;
+        line-height: 1.1 !important;
+        text-align: center !important;
+        position: static !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+      }
+
+      #ui-dialog.saves-dialog .retro-slot-row &gt; button *,
+      #ui-dialog.saves-dialog .retro-slot-row &gt; a.link-internal * {
+        position: static !important;
+        float: none !important;
+        margin: 0 !important;
+        line-height: 1.1 !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+
+      /* 中间文字区：Turn 1 / 时间，占据剩余宽度 */
+      #ui-dialog.saves-dialog .retro-slot-info,
+      #ui-dialog.saves-dialog .retro-slot-row &gt; span,
+      #ui-dialog.saves-dialog .retro-slot-row &gt; div:not(:first-child) {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 4px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        text-align: left !important;
+        position: static !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+        font-size: 0.9em !important;
+        line-height: 1.35 !important;
+      }
+
+      /* 删除按钮固定靠右，不再被挤出屏幕 */
+      #ui-dialog.saves-dialog .retro-slot-del {
+        flex: 0 0 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        height: 38px !important;
+        margin-left: auto !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background-color: #fdf5e8 !important;
+        border: 1px solid #8e2f2f !important;
+        border-radius: 4px !important;
+        color: #8e2f2f !important;
+        position: static !important;
+        overflow: hidden !important;
+      }
+
+      #ui-dialog.saves-dialog .retro-slot-del * {
+        position: static !important;
+        margin: 0 !important;
+        color: #8e2f2f !important;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  // 2. 识别存档弹窗并强制纵向排列
+  function fixSavesLayout() {
+    const dlg = document.getElementById(&#39;ui-dialog&#39;);
+    if (!dlg) return;
+    const title = dlg.querySelector(&#39;#ui-dialog-title&#39;);
+    const body = dlg.querySelector(&#39;#ui-dialog-body&#39;);
+    if (!body) return;
+
+    const titleTxt = title ? title.textContent.trim() : &#39;&#39;;
+    const bodyTxt = body.textContent || &#39;&#39;;
+    const isSave = /SAVES?|存档|读档|保存/i.test(titleTxt) ||
+                   /In Browser|On Disk|Export|Import|Clear/i.test(bodyTxt);
+    if (!isSave) return;
+
+    dlg.classList.add(&#39;saves-dialog&#39;);
+
+    // 找到所有包含 Slot / Turn / 时间的行
+    const allNodes = Array.from(body.querySelectorAll(&#39;li, .save-slot, .saves-list-item, div&#39;));
+    const rows = allNodes.filter(el =&gt; {
+      const txt = el.textContent || &#39;&#39;;
+      if (!/Slot|存档槽|Turn|自动存档|\d{4}[-\/]/.test(txt)) return false;
+      if (!el.querySelector(&#39;button, a&#39;)) return false;
+      // 只取最内层且直接包含按钮的行
+      const childHasRow = Array.from(el.children).some(ch =&gt;
+        /Slot|存档槽|Turn|自动存档|\d{4}[-\/]/.test(ch.textContent || &#39;&#39;) &amp;&amp;
+        ch.querySelector(&#39;button, a&#39;)
+      );
+      return !childHasRow;
+    });
+
+    rows.forEach(row =&gt; {
+      row.classList.add(&#39;retro-slot-row&#39;);
+
+      // 强制该行的父容器纵向排列
+      const parent = row.parentElement;
+      if (parent) {
+        parent.style.setProperty(&#39;display&#39;, &#39;flex&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;flex-direction&#39;, &#39;column&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;flex-wrap&#39;, &#39;nowrap&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;width&#39;, &#39;100%&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;max-width&#39;, &#39;100%&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;gap&#39;, &#39;8px&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;padding&#39;, &#39;0&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;margin&#39;, &#39;0&#39;, &#39;important&#39;);
+        parent.style.setProperty(&#39;overflow-x&#39;, &#39;hidden&#39;, &#39;important&#39;);
+      }
+
+      row.style.setProperty(&#39;display&#39;, &#39;flex&#39;, &#39;important&#39;);
+      row.style.setProperty(&#39;flex-direction&#39;, &#39;row&#39;, &#39;important&#39;);
+      row.style.setProperty(&#39;flex-wrap&#39;, &#39;nowrap&#39;, &#39;important&#39;);
+      row.style.setProperty(&#39;width&#39;, &#39;100%&#39;, &#39;important&#39;);
+      row.style.setProperty(&#39;max-width&#39;, &#39;100%&#39;, &#39;important&#39;);
+      row.style.setProperty(&#39;box-sizing&#39;, &#39;border-box&#39;, &#39;important&#39;);
+
+      // 找按钮：最后一个当删除，其余当操作按钮
+      const btns = Array.from(row.querySelectorAll(&#39;button, a.link-internal, a&#39;)).filter(el =&gt; {
+        return !el.parentElement.closest(&#39;button, a&#39;);
+      });
+
+      let delBtn = btns.find(el =&gt; {
+        const s = (el.className || &#39;&#39;) + &#39; &#39; + (el.title || &#39;&#39;) + &#39; &#39; +
+                  (el.getAttribute(&#39;aria-label&#39;) || &#39;&#39;) + &#39; &#39; +
+                  (el.innerHTML || &#39;&#39;) + &#39; &#39; + (el.textContent || &#39;&#39;);
+        return /delete|trash|remove|clear|删除|清除|🗑/i.test(s);
+      });
+      if (!delBtn &amp;&amp; btns.length &gt;= 2) delBtn = btns[btns.length - 1];
+      if (delBtn) {
+        delBtn.classList.add(&#39;retro-slot-del&#39;);
+        delBtn.style.setProperty(&#39;margin-left&#39;, &#39;auto&#39;, &#39;important&#39;);
+      }
+
+      // 非删除按钮全部紧凑靠左
+      btns.forEach(b =&gt; {
+        if (b === delBtn) return;
+        b.classList.add(&#39;retro-slot-main&#39;);
+        b.style.setProperty(&#39;flex&#39;, &#39;0 0 auto&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;width&#39;, &#39;auto&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;min-width&#39;, &#39;44px&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;max-width&#39;, &#39;78px&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;height&#39;, &#39;46px&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;margin&#39;, &#39;0&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;padding&#39;, &#39;2px 6px&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;display&#39;, &#39;inline-flex&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;flex-direction&#39;, &#39;column&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;align-items&#39;, &#39;center&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;justify-content&#39;, &#39;center&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;overflow&#39;, &#39;hidden&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;font-size&#39;, &#39;10px&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;line-height&#39;, &#39;1.1&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;text-align&#39;, &#39;center&#39;, &#39;important&#39;);
+        b.style.setProperty(&#39;box-sizing&#39;, &#39;border-box&#39;, &#39;important&#39;);
+      });
+
+      // 把非按钮文本（Turn/日期）设为中间信息区
+      Array.from(row.children).forEach(ch =&gt; {
+        if (ch.tagName === &#39;BUTTON&#39; || ch.tagName === &#39;A&#39;) return;
+        if (ch.querySelector &amp;&amp; ch.querySelector(&#39;button, a&#39;)) return;
+        if (/Turn|自动存档|存档槽|Slot|\d{4}[-\/]/.test(ch.textContent || &#39;&#39;)) {
+          ch.classList.add(&#39;retro-slot-info&#39;);
+          ch.style.setProperty(&#39;flex&#39;, &#39;1 1 auto&#39;, &#39;important&#39;);
+          ch.style.setProperty(&#39;min-width&#39;, &#39;0&#39;, &#39;important&#39;);
+          ch.style.setProperty(&#39;margin&#39;, &#39;0&#39;, &#39;important&#39;);
+          ch.style.setProperty(&#39;padding&#39;, &#39;0 4px&#39;, &#39;important&#39;);
+          ch.style.setProperty(&#39;text-align&#39;, &#39;left&#39;, &#39;important&#39;);
+          ch.style.setProperty(&#39;white-space&#39;, &#39;normal&#39;, &#39;important&#39;);
+          ch.style.setProperty(&#39;word-break&#39;, &#39;break-word&#39;, &#39;important&#39;);
+        }
+      });
+    });
+  }
+
+  // 3. 弹窗出现时自动执行
+  const saveObserver = new MutationObserver(function() {
+    if (document.getElementById(&#39;ui-dialog&#39;)) {
+      setTimeout(fixSavesLayout, 20);
+      setTimeout(fixSavesLayout, 100);
+      setTimeout(fixSavesLayout, 250);
+    }
+  });
+  saveObserver.observe(document.body, { childList: true, subtree: true });
+&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Widgets" tags="widget" position="375,525" size="100,100">&lt;&lt;widget &quot;rollSkill&quot;&gt;&gt;
 &lt;&lt;set _skName to $args[0]&gt;&gt;
 &lt;&lt;set _extMod to ($args.length &gt; 1 ? $args[1] : 0)&gt;&gt;
 &lt;&lt;set _itemBuff to 0&gt;&gt;
@@ -3725,10 +3880,39 @@ input.textbox, input[type=&quot;text&quot;], input[type=&quot;number&quot;] {
     }
   }, 500);
 &gt;&gt;</tw-passagedata><tw-passagedata pid="83" name="End_Normal_Butterfly" tags="" position="100,1100" size="100,100">&lt;&lt;unlockEnding &quot;End_Normal_Butterfly&quot;&gt;&gt;
-&lt;h2&gt;贵公子的反诉&lt;/h2&gt;
-&lt;p&gt;我指认了蝴蝶君。丹枫公子冷静地驳斥了我的每一条推断，蝴蝶君在一旁笑着不说话。可我的理由也很充分，警方调查时我依然摆出了我所知道的证据。&lt;/p&gt;
-&lt;p&gt;离开山庄的几天后，我收到一封律师函，指控我诽谤。&lt;/p&gt;
-&lt;p&gt;“你找错了人，侦探。”&lt;/p&gt;
+&lt;h2&gt;普通结局·贵公子的反诉&lt;/h2&gt;
+&lt;p&gt;我指认了蝴蝶君。&lt;/p&gt;
+&lt;p&gt;我有我的理由：蝴蝶君身手矫健，他是职业杀手；月无波曾雇佣他杀害邓九五；他与丹枫公子感情深厚，而丹枫与地理司、邓九五存在旧怨；他总是声称和丹枫公子互相作证，但若他趁丹枫熟睡时溜出去，根本没有人拦得住。&lt;/p&gt;
+
+&lt;p&gt;我说完这一长串推论，客厅里安静了片刻。&lt;/p&gt;
+&lt;p&gt;蝴蝶君若有所思，随后竟然“噗嗤”笑出了声。他靠在沙发背上，金色的长发随着肩膀抖动，“要是我写小说一定采用你的灵感，不过至少你说对了我们感情好。阿月仔，我会因为太爱你去蹲大牢吗？”&lt;/p&gt;
+&lt;p&gt;“别贫嘴。”丹枫公子连头都没回，只淡淡斥了一句。蝴蝶君立刻收敛了笑意，却还是掩不住眼里的得意。&lt;/p&gt;
+
+&lt;p&gt;丹枫公子站起身，冷静地一条条驳斥我的推断。&lt;/p&gt;
+&lt;p&gt;“第一，蝴蝶君是我的保镖，锻炼身手是他的职责。第二，月女士的精神状况……她的证言究竟有多少可信？预审法官会采纳一位病人虚言吗？第三，夜里他一直待在我身边，我可以为他作证——因为我枕在他的胳膊上。”&lt;/p&gt;
+&lt;p&gt;丹枫公子不惜表明真实身份，作为一名女性起誓，她绝不会以此事开玩笑。&lt;/p&gt;
+&lt;p&gt;周围的人发出小声的惊呼&lt;/p&gt;
+&lt;p&gt;她看着我，语气礼貌而冷漠，“侦探，你把这些毫无道理的碎片拼在一起，就想定一个无辜者的罪？”&lt;/p&gt;
+
+&lt;p&gt;蝴蝶君摊开手作出可怜状，“我是无辜的，阿月仔最清楚。”&lt;/p&gt;
+&lt;p&gt;“你少说话。”&lt;/p&gt;
+&lt;p&gt;“好嘞。”&lt;/p&gt;
+
+&lt;p&gt;可我依然认为蝴蝶君在最终推理时刻意引导我的调查方向，这也不正常。警方调查时，我依旧把自己知道的所有线索和证据摆在了桌面上。只是事情的发展并没有像我想的那样走下去。&lt;/p&gt;
+&lt;p&gt;丹枫不仅是受邀的客人、出版社的投资人，背后还有整支专门处理名誉与刑事辩护的律师团。警方的盘查在滴水不漏的证词和律师团队面前很快陷入停滞。&lt;/p&gt;
+&lt;p&gt;更糟糕的是，因为我始终咬定蝴蝶君是主谋，警方反而开始怀疑我是不是被什么先入为主的想法带偏了。&lt;/p&gt;
+
+&lt;div style=&quot;text-align: center; margin: 2em 0; color: #8c775c; letter-spacing: 5px;&quot;&gt;※ ※ ※&lt;/div&gt;
+
+&lt;p&gt;离开山庄的几周后，我回到蒙尘的事务所。&lt;/p&gt;
+&lt;p&gt;邮箱里除了旧报纸以外只放着一封沉甸甸的信函。火漆封口，抬头是有名的那家律师事务所，正文用冷俊又标准的法律术语写明：鉴于&lt;&lt;print $pcName&gt;&gt;在警方调查及私人场合对公孙月女士与蝴蝶君先生作出的不实指控，已构成严重诽谤，并造成名誉损害，要求限期公开道歉；若拒绝，将正式提起诉讼要求赔偿精神损失。&lt;/p&gt;
+&lt;p&gt;赔偿金额后面的零多到让我眼前发黑。&lt;/p&gt;
+&lt;p style=&quot;text-align: center; font-weight: bold; color: #8e2f2f; margin: 1.5em 0;&quot;&gt;“你找错了人，&lt;&lt;print $pcName&gt;&gt;。”&lt;/p&gt;
+
+&lt;p&gt;我后来辗转听说，山庄的案子最终被草草搁置。素还真的死没有结论，地理司的坠楼没有结论，邓九五的死也没有结论。不知出于什么目的，真正的线索都埋没在丹枫公子用金钱与人脉封存的档案里。&lt;/p&gt;
+&lt;p&gt;至于蝴蝶君，他当然不会坐牢。他会坐在爱人对面，笑眯眯地给他的阿月仔画速写；而公孙月翻着新书样稿，像什么都没发生过。&lt;/p&gt;
+&lt;p&gt;而我的私家侦探业务无限期暂停了，我开始思考是否真的适合干这行。&lt;/p&gt;
+
 &lt;&lt;set $gameEnded to true&gt;&gt;
 &lt;div style=&quot;text-align: center; margin-top: 3em; margin-bottom: 3em;&quot;&gt;
   &lt;&lt;button &quot;重新开始&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -4456,11 +4640,13 @@ input.textbox, input[type=&quot;text&quot;], input[type=&quot;number&quot;] {
   &lt;&lt;/link&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="100" name="D2_Exp_棋牌室" tags="" position="1600,800" size="100,100">&lt;h3&gt;三楼·棋牌室&lt;/h3&gt;
 &lt;p&gt;就像普通的棋牌室那样，这里配备了桌椅、筹码、棋牌、留声机等娱乐用具。这种时候没人有心情娱乐。&lt;/p&gt;
+
 &lt;&lt;link &quot;（侦查检定）查看留声机&quot;&gt;&gt;
   &lt;&lt;replace &quot;#passages&quot;&gt;&gt;
     &lt;&lt;rollSkill &quot;侦查&quot;&gt;&gt;
     &lt;&lt;if $lastSuccess&gt;&gt;
       &lt;p&gt;留声机旁边只放着一份唱片，手摇上发条后唱针播出一段失真的童声，是一段拉丁语祷词：“Per Adonai Eloim, Adonai Jehova,Adonai Sabaoth, Metraton On Agla Mathon,verbum pythonicum, mysterium salamandrae,conventus sylvorum, antra gnomorum,daemonia Coeli God, Almonsin, Gibor, Jehosua,Evam, Zariatnatmik, veni, veni, veni.”&lt;/p&gt;
+
       &lt;div id=&quot;sanCheckBox&quot; style=&quot;margin-top:1.5em;&quot;&gt;
         &lt;&lt;link &quot;（意志检定）抵御声音的影响&quot;&gt;&gt;
           &lt;&lt;replace &quot;#sanCheckBox&quot;&gt;&gt;
@@ -4471,14 +4657,32 @@ input.textbox, input[type=&quot;text&quot;], input[type=&quot;number&quot;] {
               &lt;p style=&quot;color:#8e2f2f;&quot;&gt;那声音仿佛在脑海中直接炸开，视线瞬间模糊。&lt;/p&gt;
               &lt;&lt;sanityPopup&gt;&gt;
             &lt;&lt;/if&gt;&gt;
+
             &lt;&lt;addClue &quot;D2-08&quot; &quot;棋牌室唱片&quot; &quot;物证&quot; &quot;一段失真的拉丁语召唤祷词。&quot;&gt;&gt;
+
+            &lt;p&gt;筹码是黄铜做的，很有分量。棋牌种类还不少：双陆棋，桥牌，甚至有一副麻将。&lt;/p&gt;
+
+            &lt;&lt;if $day == 2&gt;&gt;
+              &lt;&lt;link &quot;来都来了翻一下麻将&quot;&gt;&gt;
+                &lt;&lt;replace &quot;#passages&quot;&gt;&gt;
+                  &lt;p&gt;麻将牌背是竹子，刻字的面是象牙。我把雕花的木箱倒过来，麻将和骰子噼里啪啦掉一地。随后听到邓九五房间传出拖柜子的声音，我的动静烦到了他，把门堵上了。&lt;/p&gt;
+                  &lt;&lt;set $d2DengAngry to true&gt;&gt;
+                  &lt;div style=&quot;margin-top:1em;&quot;&gt;&lt;&lt;link &quot;返回探索&quot;&gt;&gt;&lt;&lt;returnExplore&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+                &lt;&lt;/replace&gt;&gt;
+              &lt;&lt;/link&gt;&gt;
+              &lt;br&gt;&lt;br&gt;
+            &lt;&lt;else&gt;&gt;
+              &lt;p&gt;我随手翻了翻那副麻将，牌背是竹子，刻字的面是象牙。没什么特别的。&lt;/p&gt;
+            &lt;&lt;/if&gt;&gt;
+
             &lt;div style=&quot;margin-top:1em;&quot;&gt;&lt;&lt;link &quot;返回探索&quot;&gt;&gt;&lt;&lt;returnExplore&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
           &lt;&lt;/replace&gt;&gt;
         &lt;&lt;/link&gt;&gt;
       &lt;/div&gt;
-      &lt;p&gt;筹码是黄铜做的，很有分量。棋牌种类还不少双陆棋，桥牌，甚至有一副麻将。&lt;/p&gt;
-      
-      &lt;!-- 加入天数判定：只有第二天才能翻麻将 --&gt;
+
+    &lt;&lt;else&gt;&gt;
+      &lt;p&gt;留声机没什么异常。你翻找了一阵，只看到筹码是黄铜做的，很有分量。棋牌种类还不少：双陆棋，桥牌，甚至有一副麻将。&lt;/p&gt;
+
       &lt;&lt;if $day == 2&gt;&gt;
         &lt;&lt;link &quot;来都来了翻一下麻将&quot;&gt;&gt;
           &lt;&lt;replace &quot;#passages&quot;&gt;&gt;
@@ -4487,10 +4691,12 @@ input.textbox, input[type=&quot;text&quot;], input[type=&quot;number&quot;] {
             &lt;div style=&quot;margin-top:1em;&quot;&gt;&lt;&lt;link &quot;返回探索&quot;&gt;&gt;&lt;&lt;returnExplore&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
           &lt;&lt;/replace&gt;&gt;
         &lt;&lt;/link&gt;&gt;
+        &lt;br&gt;&lt;br&gt;
       &lt;&lt;else&gt;&gt;
-        &lt;p&gt;我随手翻了翻那副麻将，牌背是竹子，刻字的面是象牙。没什么特别的 。&lt;/p&gt;
-        &lt;div style=&quot;margin-top:1em;&quot;&gt;&lt;&lt;link &quot;离开&quot;&gt;&gt;&lt;&lt;returnExplore&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+        &lt;p&gt;我随手翻了翻那副麻将，牌背是竹子，刻字的面是象牙。没什么特别的。&lt;/p&gt;
       &lt;&lt;/if&gt;&gt;
+
+      &lt;div style=&quot;margin-top:1em;&quot;&gt;&lt;&lt;link &quot;返回探索&quot;&gt;&gt;&lt;&lt;returnExplore&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
     &lt;&lt;/if&gt;&gt;
   &lt;&lt;/replace&gt;&gt;
 &lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="101" name="D2_Exp_封禅" tags="" position="1700,500" size="100,100">&lt;h3&gt;次卧·封禅&lt;/h3&gt;
@@ -4553,7 +4759,7 @@ input.textbox, input[type=&quot;text&quot;], input[type=&quot;number&quot;] {
 &lt;&lt;link &quot;前往晚餐&quot;&gt;&gt;&lt;&lt;replace &quot;#passages&quot;&gt;&gt;&lt;&lt;include &quot;D2_晚餐&quot;&gt;&gt;&lt;&lt;/replace&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="103" name="D2_邓九五闭门" tags="" position="1700,700" size="100,100">&lt;h2&gt;邓九五闭门&lt;/h2&gt;
 &lt;p&gt;邓九五没有来，我忽然意识到下午之后就没看见他。&lt;/p&gt;
 &lt;p&gt;封禅照例做了晚餐，雷打不动，听他说敲不开邓九五的门刚才还爬梯子给那家伙送饭，邓九五立刻关上窗户，吃了“闭窗羹”。&lt;/p&gt;
-&lt;p&gt;你去敲邓九五的门：“邓先生，你还好吗？晚饭时候都没有见到你。希望你身体无恙。”&lt;/p&gt;
+&lt;p&gt;我去敲邓九五的门：“邓先生，你还好吗？晚饭时候都没有见到你。希望你身体无恙。”&lt;/p&gt;
 &lt;&lt;dialogBox &quot;邓九五&quot; &quot;滚！最不正常的不就是剩下的人？&quot;&gt;&gt;
 &lt;p&gt;听到了拖动柜子的声音，他用柜子堵上门，让我走开，他说为了安全从现在起不会见任何人。&lt;/p&gt;
 
@@ -4585,7 +4791,7 @@ input.textbox, input[type=&quot;text&quot;], input[type=&quot;number&quot;] {
   &lt;&lt;replace &quot;#passages&quot;&gt;&gt;&lt;&lt;include &quot;End_Sleeping&quot;&gt;&gt;&lt;&lt;/replace&gt;&gt;
 &lt;&lt;else&gt;&gt;
   &lt;p&gt;经历了这漫长的一天，回到了房间。地理司的尸体已经被安置在庭院，而邓九五依然把自己关在屋里。&lt;/p&gt;
-  &lt;p&gt;正当你准备睡下时，门外传来轻轻的敲门声。是剑雪。&lt;/p&gt;
+  &lt;p&gt;正准备睡下时，门外传来轻轻的敲门声。是剑雪。&lt;/p&gt;
   &lt;&lt;dialogBox &quot;剑雪&quot; &quot;&lt;&lt;print $pcName&gt;&gt;，晚上睡觉记得把窗户打开。房间里烧着壁炉，不通风的话容易头晕。&quot;&gt;&gt;
   &lt;&lt;addClue &quot;D2-10&quot; &quot;剑雪的叮嘱&quot; &quot;证言&quot; &quot;剑雪特意叮嘱我睡觉要开窗通风。&quot;&gt;&gt;
   &lt;p&gt;虽然觉得有些奇怪，但还是照做了。躺在床上，我听着窗外的风声，却怎么也睡不着……&lt;/p&gt;
